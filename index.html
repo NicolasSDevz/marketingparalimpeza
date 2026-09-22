@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Arrow Shot | A única agência do Brasil especialista em limpeza</title>
+<meta name="description" content="Agência de marketing digital 100% especializada em empresas de limpeza: tráfego pago, Google, criativos e funil de WhatsApp que geram clientes de verdade.">
+<meta name="theme-color" content="#05060a">
+
+<link rel="icon" type="image/jpeg" href="img/ArrowShotICon.jpg">
+<link rel="apple-touch-icon" href="img/ArrowShotICon.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== INTRO / ARROW HITS TARGET ===================== -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <svg id="intro-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <radialGradient id="flash" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e7edff" stop-opacity="1"/>
+          <stop offset="55%" stop-color="#7c9cff" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#3d63ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7c9cff" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#bfd0ff" stop-opacity=".9"/>
+        </linearGradient>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <linearGradient id="shaftGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8a95b8"/>
+          <stop offset="42%" stop-color="#f3f5fc"/>
+          <stop offset="60%" stop-color="#c7d0ee"/>
+          <stop offset="100%" stop-color="#525f83"/>
+        </linearGradient>
+        <linearGradient id="headGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dbe3ff"/>
+          <stop offset="45%" stop-color="#8fa0d6"/>
+          <stop offset="100%" stop-color="#333f66"/>
+        </linearGradient>
+      </defs>
+
+      <!-- target -->
+      <g id="target" transform="translate(760,300)">
+        <g id="scope-ticks"></g>
+        <circle class="ring" pathLength="1" r="140" />
+        <circle class="ring" pathLength="1" r="104" />
+        <circle class="ring" pathLength="1" r="68" />
+        <circle class="ring" pathLength="1" r="32" />
+        <g id="reticle" opacity="0">
+          <line x1="-20" y1="0" x2="-8" y2="0" stroke="#bfd0ff" stroke-width="1.5"/>
+          <line x1="8" y1="0" x2="20" y2="0" stroke="#bfd0ff" stroke-width="1.5"/>
+          <line x1="0" y1="-20" x2="0" y2="-8" stroke="#bfd0ff" stroke-width="1.5"/>
+          <line x1="0" y1="8" x2="0" y2="20" stroke="#bfd0ff" stroke-width="1.5"/>
+        </g>
+        <circle class="ring ring-bull" pathLength="1" r="10" />
+        <g id="intro-particles"></g>
+        <circle id="impact-flash" r="0" fill="url(#flash)" />
+      </g>
+
+      <!-- arrow -->
+      <g id="arrow" transform="translate(-120,300)">
+        <line id="arrow-trail" x1="-90" y1="0" x2="30" y2="0" stroke="url(#trailGrad)" stroke-width="5" stroke-linecap="round" opacity="0" filter="url(#glow)"/>
+        <!-- fletching: three vanes + nock -->
+        <path d="M-94,0 L-70,-16 L-54,-9 L-72,0 Z" fill="#2748d6"/>
+        <path d="M-94,0 L-70,16 L-54,9 L-72,0 Z" fill="#3d63ff"/>
+        <path d="M-94,-1.5 L-58,-2.2 L-58,2.2 L-94,1.5 Z" fill="#7c9cff" opacity=".55"/>
+        <rect x="-98" y="-2.4" width="7" height="4.8" rx="1" fill="#1c2f8f"/>
+        <!-- shaft: cylindrical shading -->
+        <rect x="-68" y="-2.3" width="122" height="4.6" rx="2.3" fill="url(#shaftGrad)"/>
+        <rect x="-68" y="-2.3" width="122" height="1.1" rx=".5" fill="#ffffff" opacity=".5"/>
+        <!-- broadhead: metallic gradient + shine -->
+        <path d="M54,0 L30,-8.5 L22,0 L30,8.5 Z" fill="url(#headGrad)" stroke="#1c2f8f" stroke-width=".6"/>
+        <line x1="26" y1="0" x2="48" y2="0" stroke="#fff" stroke-width=".9" opacity=".65"/>
+      </g>
+    </svg>
+
+    <div class="intro-scanline" aria-hidden="true"></div>
+
+    <p class="intro-quote" id="intro-quote">
+      Há três coisas na vida que nunca voltam atrás:<br>
+      <strong>a flecha lançada</strong>, <strong>a palavra pronunciada</strong> e <strong>a oportunidade perdida</strong>.
+    </p>
+
+    <div class="intro-word" id="intro-word">
+      <span>ARROW</span><span>SHOT</span>
+    </div>
+    <div class="intro-tag">MARKETING PARA LIMPEZA</div>
+    <div class="intro-skip">toque para pular</div>
+  </div>
+</div>
+
+<!-- ===================== SITE ===================== -->
+<div id="site">
+
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><div id="scroll-progress-bar"></div></div>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="img/transferir.png" alt="Arrow Shot | Marketing para Limpeza" class="brand-logo">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#diferencial">Diferencial</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <a class="btn btn-primary btn-small whatsapp-link" id="whatsapp-header" href="#" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Zm4.2-5.8c-.2-.1-1.3-.7-1.6-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.5-.5-.6-1-1.3-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.1-.4 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg>
+        Falar no WhatsApp
+      </a>
+
+      <button id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="#diferencial">Diferencial</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#" class="btn btn-primary whatsapp-link">Falar no WhatsApp</a>
+    </nav>
+  </header>
+
+  <nav class="section-rail" id="section-rail" aria-label="Navegação por seção">
+    <span class="section-rail-line"></span>
+    <a href="#top" data-label="Início" data-target="#top"><span class="rail-num">01</span></a>
+    <a href="#diferencial" data-label="Diferencial" data-target="#diferencial"><span class="rail-num">02</span></a>
+    <a href="#servicos" data-label="Serviços" data-target="#servicos"><span class="rail-num">03</span></a>
+    <a href="#como-funciona" data-label="Processo" data-target="#como-funciona"><span class="rail-num">04</span></a>
+    <a href="#resultados" data-label="Resultados" data-target="#resultados"><span class="rail-num">05</span></a>
+    <a href="#youtube" data-label="Vídeos" data-target="#youtube"><span class="rail-num">06</span></a>
+    <a href="#faq" data-label="Dúvidas" data-target="#faq"><span class="rail-num">07</span></a>
+  </nav>
+
+  <div class="social-rail" aria-label="Redes sociais">
+    <a href="https://www.instagram.com/marketingparalimpeza/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@marketingparalimpeza" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9.5l5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>
+    </a>
+    <a href="#" class="whatsapp-link" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </a>
+    <span class="social-rail-line"></span>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-blob hero-blob-3"></div>
+        <div class="hero-spotlight" id="hero-spotlight"></div>
+        <div class="hero-target-wrap" id="hero-target-wrap">
+          <div class="hero-ping"></div>
+          <div class="hero-ping hero-ping-2"></div>
+          <div class="hero-target-sweep"></div>
+          <svg class="hero-target" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="180" />
+            <circle cx="200" cy="200" r="130" />
+            <circle cx="200" cy="200" r="80" />
+            <circle class="ht-bull" cx="200" cy="200" r="30" />
+            <circle class="ht-orbit-dot" cx="200" cy="20" r="3.4">
+              <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="16s" repeatCount="indefinite"/>
+            </circle>
+            <circle class="ht-orbit-dot ht-orbit-dot-2" cx="200" cy="95" r="2.6">
+              <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="10s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          <div class="ht-blip" style="--bx:68%; --by:24%; --bd:0s;"><span class="ht-blip-dot"></span><span class="ht-blip-label">Faxina residencial</span></div>
+          <div class="ht-blip" style="--bx:80%; --by:60%; --bd:1.4s;"><span class="ht-blip-dot"></span><span class="ht-blip-label">Terceirização</span></div>
+          <div class="ht-blip" style="--bx:30%; --by:74%; --bd:2.8s;"><span class="ht-blip-dot"></span><span class="ht-blip-label">Pós-obra</span></div>
+          <div class="ht-blip" style="--bx:24%; --by:30%; --bd:4.2s;"><span class="ht-blip-dot"></span><span class="ht-blip-label">Conservação predial</span></div>
+          <div class="ht-blip" style="--bx:58%; --by:82%; --bd:5.6s;"><span class="ht-blip-dot"></span><span class="ht-blip-label">+1 lead</span></div>
+        </div>
+      </div>
+
+      <div class="hero-proof reveal-up" aria-hidden="true">
+        <span class="hero-proof-stars">★★★★★</span>
+        <span class="hero-proof-text"><strong>+27%</strong> de faturamento médio nos clientes atendidos*</span>
+      </div>
+
+      <div class="container hero-inner">
+        <p class="hero-quote" id="hero-quote">
+          "Há três coisas na vida que nunca voltam atrás: a flecha lançada, a palavra pronunciada e a oportunidade perdida."
+        </p>
+        <p class="eyebrow reveal-up">
+          <span class="eyebrow-dot"></span>
+          A única agência do Brasil especialista em limpeza
+        </p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line">Sua empresa de limpeza</span>
+          <span class="line">na mira certa<span class="accent-dot">.</span></span>
+        </h1>
+        <p class="hero-sub reveal-up">
+          Somos especialistas e trazemos resultado: mais de 15 anos de experiência e a única agência do
+          mercado 100% dedicada a empresas de limpeza: faxina, terceirização, pós-obra e conservação predial.
+        </p>
+        <div class="hero-actions reveal-up">
+          <a href="#" class="btn btn-primary btn-large whatsapp-link" target="_blank" rel="noopener">
+            Quero atrair mais clientes agora
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#como-funciona" class="btn btn-ghost btn-large">Ver como funciona</a>
+        </div>
+
+        <div class="hero-stats reveal-up">
+          <div class="hero-stat"><strong data-count="100" data-suffix="+">0</strong><span>empresas atendidas</span></div>
+          <div class="hero-stat"><strong data-count="15" data-suffix=" anos">0</strong><span>focado em limpeza</span></div>
+          <div class="hero-stat"><strong data-count="27" data-suffix="%">0</strong><span>de aumento médio*</span></div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>role para ver</span>
+        <div class="scroll-cue-line"><i></i></div>
+      </div>
+    </section>
+
+    <div class="hero-seam" aria-hidden="true"></div>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span class="marquee-item">Faxina residencial <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="marquee-item">Terceirização <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="marquee-item">Limpeza pós-obra <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="marquee-item">Conservação predial <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="marquee-item">Faxina comercial <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="marquee-item">Fabricantes e distribuidores <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+
+    <!-- DIFERENCIAL -->
+    <section id="diferencial" class="section diferencial">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal-up"><span class="eyebrow-dot"></span>Por que somos os primeiros</span>
+          <h2 class="reveal-up">Agência genérica não fecha contrato<br class="br-desktop"> de limpeza.</h2>
+        </div>
+
+        <div class="diff-grid">
+          <article class="diff-card reveal-up">
+            <span class="diff-num">01</span>
+            <h3>Fala a língua do seu cliente</h3>
+            <p>Sabemos os termos que quem procura faxina, terceirização, limpeza pós-obra ou conservação predial digita no Google. Sem ensaio, sem achismo.</p>
+          </article>
+          <article class="diff-card reveal-up">
+            <span class="diff-num">02</span>
+            <h3>Sem curva de aprendizado</h3>
+            <p>Nada de "testar e ver o que funciona" com a verba da sua empresa. Já sabemos o que converte no seu setor antes de ligar a primeira campanha.</p>
+          </article>
+          <article class="diff-card reveal-up">
+            <span class="diff-num">03</span>
+            <h3>B2B e B2C não são a mesma coisa</h3>
+            <p>Contrato de terceirização para uma empresa não se vende como faxina avulsa residencial. Cada campanha nasce com o público certo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section servicos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal-up"><span class="eyebrow-dot"></span>O que fazemos</span>
+          <h2 class="reveal-up">Tudo que sua empresa<br class="br-desktop"> precisa para captar clientes.</h2>
+        </div>
+
+        <div class="servicos-grid">
+          <article class="servico-card reveal-up">
+            <div class="servico-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Gestão de tráfego pago</h3>
+            <p>Campanhas no Meta Ads e Google Ads construídas em cima do que já funciona para o setor de limpeza.</p>
+          </article>
+          <article class="servico-card reveal-up">
+            <div class="servico-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Otimização para o Google</h3>
+            <p>Presença orgânica trabalhada para aparecer quando sua cidade procura empresas de limpeza.</p>
+          </article>
+          <article class="servico-card reveal-up">
+            <div class="servico-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L3.5 20.5 4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Criativos e copy para limpeza</h3>
+            <p>Anúncios com a linguagem certa para faxina, pós-obra, terceirização e conservação predial.</p>
+          </article>
+          <article class="servico-card reveal-up">
+            <div class="servico-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8.5 8.5 0 1 1-4-7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 3l1 5-5-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Funil de captação no WhatsApp</h3>
+            <p>Do anúncio até a conversa: um caminho curto para o lead chegar pronto para fechar.</p>
+          </article>
+          <article class="servico-card reveal-up">
+            <div class="servico-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9M11 19V4M18 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Relatório mensal simples</h3>
+            <p>Sem planilha ilegível: você recebe o resultado do mês e o próximo passo, direto ao ponto.</p>
+          </article>
+          <article class="servico-card reveal-up">
+            <div class="servico-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Consultoria de posicionamento</h3>
+            <p>Ajuda para posicionar sua marca certo diante de quem decide contratar limpeza.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA — a flecha percorre a trilha até o lead -->
+    <section id="como-funciona" class="process">
+      <div class="process-pin">
+        <div class="container process-inner">
+
+          <div class="process-head">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Como funciona</span>
+            <h2>Do diagnóstico ao primeiro lead.</h2>
+          </div>
+
+          <div class="process-body">
+          <div class="process-funnel">
+            <svg viewBox="0 0 280 340" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="funnelGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7c9cff"/>
+                  <stop offset="100%" stop-color="#6fe3ff"/>
+                </linearGradient>
+              </defs>
+              <path class="funnel-band" data-i="0" d="M10,0 L270,0 L246.3,80 L33.7,80 Z"/>
+              <path class="funnel-band" data-i="1" d="M33.7,80 L246.3,80 L222.5,160 L57.5,160 Z"/>
+              <path class="funnel-band" data-i="2" d="M57.5,160 L222.5,160 L198.8,240 L81.2,240 Z"/>
+              <path class="funnel-band" data-i="3" d="M81.2,240 L198.8,240 L175,320 L105,320 Z"/>
+              <text class="funnel-label" x="140" y="46">01</text>
+              <text class="funnel-label" x="140" y="126">02</text>
+              <text class="funnel-label" x="140" y="206">03</text>
+              <text class="funnel-label" x="140" y="286">04</text>
+              <line class="funnel-guide" x1="140" y1="0" x2="140" y2="320"/>
+              <circle id="funnel-lead" cx="140" cy="2" r="5"/>
+            </svg>
+            <span class="funnel-tag funnel-tag-top">Todo mundo que te vê</span>
+            <span class="funnel-tag funnel-tag-bottom">Primeiro lead</span>
+          </div>
+
+          <div class="process-stage" id="process-stage">
+            <div class="process-panel" data-i="0">
+              <span class="pp-ghost">01</span>
+              <span class="pp-icon">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="pp-num">01 · Diagnóstico gratuito</span>
+              <h3>Avaliamos como sua empresa aparece hoje.</h3>
+              <p>Analisamos Google, Google Meu Negócio e redes sociais para saber exatamente de onde você está partindo.</p>
+            </div>
+            <div class="process-panel" data-i="1">
+              <span class="pp-ghost">02</span>
+              <span class="pp-icon">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+              <span class="pp-num">02 · Estruturação</span>
+              <h3>Montamos a campanha certa para o seu tipo de cliente.</h3>
+              <p>Criativos, copy e página de conversão pensados para faxina, terceirização, pós-obra ou conservação predial.</p>
+            </div>
+            <div class="process-panel" data-i="2">
+              <span class="pp-ghost">03</span>
+              <span class="pp-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4h4l6 5V5l-6 5H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 9a5 5 0 0 1 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="pp-num">03 · Veiculação</span>
+              <h3>Colocamos no ar e otimizamos com o que já sabemos.</h3>
+              <p>Meta Ads e Google Ads ajustados com base em anos de dados do setor de limpeza. Sem testar no escuro.</p>
+            </div>
+            <div class="process-panel" data-i="3">
+              <span class="pp-ghost">04</span>
+              <span class="pp-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9M11 19V4M18 19v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="pp-num">04 · Relatório e ajuste</span>
+              <h3>Todo mês, resultado e próximo passo. Sem enrolação.</h3>
+              <p>Você acompanha os leads gerados e para onde a verba deve ir no mês seguinte.</p>
+            </div>
+          </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNDADOR -->
+    <section class="section founder">
+      <div class="container founder-inner">
+        <div class="founder-visual reveal-up">
+          <div class="founder-card" id="founder-card" role="button" tabindex="0" aria-label="Ver a história de Bruno Carvalho Mendonça" aria-pressed="false">
+            <div class="founder-card-inner">
+              <div class="founder-face founder-face-front">
+                <div class="founder-photo-wrap">
+                  <img src="img/bruno-headshot.jpg" alt="Bruno Carvalho Mendonça, fundador da Arrow Shot" class="founder-photo">
+                  <div class="founder-corner founder-corner-tl"></div>
+                  <div class="founder-corner founder-corner-tr"></div>
+                  <div class="founder-flip-hint">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M17 2.1l4 4-4 4M3 12.1v-2a4 4 0 0 1 4-4h14M7 21.9l-4-4 4-4M21 11.9v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    conheça a história
+                  </div>
+                </div>
+                <div class="founder-foot">
+                  <span class="founder-name-tag">Bruno Carvalho Mendonça</span>
+                  <a class="founder-wa-cta whatsapp-link" href="#" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    Chamar no WhatsApp
+                  </a>
+                </div>
+              </div>
+              <div class="founder-face founder-face-back">
+                <span class="eyebrow"><span class="eyebrow-dot"></span>A história</span>
+                <p class="founder-bio">
+                  Texto a definir: aqui entra a trajetória de Bruno Carvalho Mendonça, do início no marketing
+                  digital até a decisão de dedicar a Arrow Shot inteiramente ao setor de limpeza.
+                </p>
+                <span class="founder-flip-hint founder-flip-hint-back">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M17 2.1l4 4-4 4M3 12.1v-2a4 4 0 0 1 4-4h14M7 21.9l-4-4 4-4M21 11.9v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  voltar
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="founder-copy reveal-up">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Quem está por trás</span>
+          <h2>Bruno Carvalho Mendonça</h2>
+          <p class="founder-role">Especialista em tráfego pago focado só no setor de limpeza. O único do mercado 100% dedicado a esse nicho, sem misturar com outros.</p>
+          <div class="founder-stats">
+            <div><strong data-count="100" data-suffix="+">0</strong><span>empresas atendidas</span></div>
+            <div><strong data-count="15" data-suffix=" anos">0</strong><span>de experiência</span></div>
+            <div><strong data-count="100" data-suffix="%">0</strong><span>dedicado ao setor</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="section resultados">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow reveal-up"><span class="eyebrow-dot"></span>Resultados</span>
+          <h2 class="reveal-up">Empresas de limpeza que já<br class="br-desktop"> saíram da indicação.</h2>
+        </div>
+
+        <div class="resultado-hero reveal-up">
+          <span class="resultado-number" data-count="27" data-suffix="%">0</span>
+          <span class="resultado-label">de aumento médio no faturamento dos clientes atendidos*</span>
+        </div>
+
+        <div class="cases-grid reveal-up">
+          <div class="case-card">
+            <span class="case-name">Uniclean</span>
+            <span class="case-metric">+20% em novos contratos</span>
+          </div>
+          <div class="case-card">
+            <span class="case-name">Maria Brasileira</span>
+            <span class="case-metric">funil de leads estruturado</span>
+          </div>
+          <div class="case-card">
+            <span class="case-name">GG Clean</span>
+            <span class="case-metric">campanha regional no ar</span>
+          </div>
+        </div>
+        <p class="disclaimer">*Com base nos clientes atendidos pela Arrow Shot desde o início das operações.</p>
+      </div>
+    </section>
+
+    <!-- YOUTUBE -->
+    <section id="youtube" class="section youtube">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal-up"><span class="eyebrow-dot"></span>No YouTube</span>
+          <h2 class="reveal-up">Bastidores e estratégia,<br class="br-desktop"> direto no seu feed.</h2>
+        </div>
+
+        <div class="yt-grid">
+          <article class="yt-card reveal-up">
+            <a class="yt-video-card" href="https://www.youtube.com/shorts/l2Ahl0CvVoY" target="_blank" rel="noopener">
+              <span class="yt-video-bar"><svg class="yt-logo" viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6.2 18 10l-6.5 3.8V6.2Z" fill="#fff"/></svg>YouTube</span>
+              <span class="yt-thumb"><img src="https://i1.ytimg.com/vi/l2Ahl0CvVoY/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </a>
+            <h3 class="yt-card-title">Esse cliente aplicou as estratégias de marketing para limpeza e vendeu mais</h3>
+            <div class="yt-card-actions">
+              <a class="btn-yt" href="https://www.youtube.com/shorts/l2Ahl0CvVoY" target="_blank" rel="noopener">Ver no YouTube</a>
+              <a class="yt-wa-icon whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          <article class="yt-card reveal-up">
+            <a class="yt-video-card" href="https://www.youtube.com/shorts/4dr4zf884XQ" target="_blank" rel="noopener">
+              <span class="yt-video-bar"><svg class="yt-logo" viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6.2 18 10l-6.5 3.8V6.2Z" fill="#fff"/></svg>YouTube</span>
+              <span class="yt-thumb"><img src="https://i1.ytimg.com/vi/4dr4zf884XQ/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </a>
+            <h3 class="yt-card-title">Essa empresa de limpeza cresceu 10x em um ano fazendo tráfego pago</h3>
+            <div class="yt-card-actions">
+              <a class="btn-yt" href="https://www.youtube.com/shorts/4dr4zf884XQ" target="_blank" rel="noopener">Ver no YouTube</a>
+              <a class="yt-wa-icon whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          <article class="yt-card reveal-up">
+            <a class="yt-video-card" href="https://www.youtube.com/shorts/CfwHg2wicwc" target="_blank" rel="noopener">
+              <span class="yt-video-bar"><svg class="yt-logo" viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6.2 18 10l-6.5 3.8V6.2Z" fill="#fff"/></svg>YouTube</span>
+              <span class="yt-thumb"><img src="https://i4.ytimg.com/vi/CfwHg2wicwc/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </a>
+            <h3 class="yt-card-title">Limpeza pós-obra: o ouro que ninguém vê</h3>
+            <div class="yt-card-actions">
+              <a class="btn-yt" href="https://www.youtube.com/shorts/CfwHg2wicwc" target="_blank" rel="noopener">Ver no YouTube</a>
+              <a class="yt-wa-icon whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          <article class="yt-card reveal-up">
+            <a class="yt-video-card" href="https://www.youtube.com/shorts/XlNas9CaiJw" target="_blank" rel="noopener">
+              <span class="yt-video-bar"><svg class="yt-logo" viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6.2 18 10l-6.5 3.8V6.2Z" fill="#fff"/></svg>YouTube</span>
+              <span class="yt-thumb"><img src="https://i1.ytimg.com/vi/XlNas9CaiJw/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </a>
+            <h3 class="yt-card-title">Cliente diz "está caro"? Use essa estratégia!</h3>
+            <div class="yt-card-actions">
+              <a class="btn-yt" href="https://www.youtube.com/shorts/XlNas9CaiJw" target="_blank" rel="noopener">Ver no YouTube</a>
+              <a class="yt-wa-icon whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          <article class="yt-card reveal-up">
+            <a class="yt-video-card" href="https://www.youtube.com/shorts/4lv8aTVORRk" target="_blank" rel="noopener">
+              <span class="yt-video-bar"><svg class="yt-logo" viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6.2 18 10l-6.5 3.8V6.2Z" fill="#fff"/></svg>YouTube</span>
+              <span class="yt-thumb"><img src="https://i1.ytimg.com/vi/4lv8aTVORRk/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </a>
+            <h3 class="yt-card-title">Não tenha medo de ligar, converta mais rápido!</h3>
+            <div class="yt-card-actions">
+              <a class="btn-yt" href="https://www.youtube.com/shorts/4lv8aTVORRk" target="_blank" rel="noopener">Ver no YouTube</a>
+              <a class="yt-wa-icon whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          <article class="yt-card reveal-up">
+            <a class="yt-video-card" href="https://www.youtube.com/shorts/jX1oMUYfmAc" target="_blank" rel="noopener">
+              <span class="yt-video-bar"><svg class="yt-logo" viewBox="0 0 28 20" fill="none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6.2 18 10l-6.5 3.8V6.2Z" fill="#fff"/></svg>YouTube</span>
+              <span class="yt-thumb"><img src="https://i3.ytimg.com/vi/jX1oMUYfmAc/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </a>
+            <h3 class="yt-card-title">Valorize seu trabalho e aumente seus preços agora!</h3>
+            <div class="yt-card-actions">
+              <a class="btn-yt" href="https://www.youtube.com/shorts/jX1oMUYfmAc" target="_blank" rel="noopener">Ver no YouTube</a>
+              <a class="yt-wa-icon whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <a class="btn btn-ghost yt-channel-btn reveal-up" href="https://www.youtube.com/@marketingparalimpeza" target="_blank" rel="noopener">
+          <span>Ver canal completo</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section depoimentos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal-up"><span class="eyebrow-dot"></span>Quem já testou</span>
+          <h2 class="reveal-up">Não é depoimento pronto.<br class="br-desktop"> É print de conversa real.</h2>
+        </div>
+
+        <div class="board">
+          <div class="board-item board-rot-1 reveal-up">
+            <span class="board-pin"></span>
+            <img src="img/review-1.jpg" alt="Print de conversa: cliente Constru Clear fechou o primeiro serviço dos anúncios" loading="lazy">
+            <div class="board-caption"><strong>Constru Clear</strong><span>Fechou o 1º serviço vindo dos anúncios: R$ 3.000</span></div>
+          </div>
+          <div class="board-item board-rot-2 reveal-up">
+            <span class="board-pin"></span>
+            <img src="img/review-2.jpg" alt="Print de conversa: Vânia comemorando um orçamento fechado no mesmo dia" loading="lazy">
+            <div class="board-caption"><strong>Vânia</strong><span>Mandou orçamento e a cliente fechou no mesmo dia</span></div>
+          </div>
+          <div class="board-item board-rot-3 reveal-up">
+            <span class="board-pin"></span>
+            <img src="img/review-3.jpg" alt="Print de conversa: Walter Gonçalves elogiando uma atualização" loading="lazy">
+            <div class="board-caption"><strong>Walter Gonçalves</strong><span>"Caraca, isso é um baita update. Gostei muito."</span></div>
+          </div>
+          <div class="board-item board-rot-4 reveal-up">
+            <span class="board-pin"></span>
+            <img src="img/review-4.jpg" alt="Print de conversa: Ellen Rodrigues da Silva relatando 6 leads qualificados na semana" loading="lazy">
+            <div class="board-caption"><strong>Ellen Rodrigues da Silva</strong><span>6 leads na semana, todos qualificados</span></div>
+          </div>
+          <div class="board-item board-rot-5 reveal-up">
+            <span class="board-pin"></span>
+            <img src="img/review-5.jpg" alt="Print de conversa: relatório mostrando aumento de 6,15% no faturamento de agosto" loading="lazy">
+            <div class="board-caption"><strong>Walter Gonçalves</strong><span>Agosto fechou com +6,15% de faturamento</span></div>
+          </div>
+          <div class="board-item board-rot-6 reveal-up">
+            <span class="board-pin"></span>
+            <img src="img/review-6.jpg" alt="Print de conversa: cliente relatando retorno positivo vindo do Google" loading="lazy">
+            <div class="board-caption"><strong>Retorno de cliente</strong><span>"4 contatos ontem, todos qualificados."</span></div>
+          </div>
+          <a class="board-item board-add board-rot-7 reveal-up whatsapp-link" href="#" target="_blank" rel="noopener">
+            <span class="board-add-plus">+</span>
+            <span class="board-add-text">Sua empresa<br>aqui</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow reveal-up"><span class="eyebrow-dot"></span>Dúvidas</span>
+          <h2 class="reveal-up">Perguntas que toda empresa<br class="br-desktop"> de limpeza faz.</h2>
+        </div>
+
+        <div class="faq-list reveal-up">
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Que tipo de empresa de limpeza a Arrow Shot atende?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Faxina residencial e comercial, terceirização, limpeza pós-obra, conservação predial e fabricantes/distribuidores do setor.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Vocês atendem empresas fora de Santa Catarina?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Sim. O atendimento é remoto e cobre empresas em qualquer estado do Brasil.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Vocês cuidam só do anúncio ou também do Google?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Os dois: gestão de tráfego pago (Meta Ads e Google Ads) e otimização orgânica para o Google.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Por que uma agência especializada em limpeza faz diferença?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>A campanha já parte sabendo o vocabulário do setor, a sazonalidade e a diferença entre cliente B2B e residencial, sem gastar sua verba testando.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>A Arrow Shot atende limpeza pós-obra?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Sim, com campanhas estruturadas para o funil específico desse serviço.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Quanto tempo leva para ver resultados?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Depende do ponto de partida da sua empresa, mas a maioria dos clientes já vê aumento no primeiro mês.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Quem está por trás da Arrow Shot?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Bruno Carvalho Mendonça, com mais de 15 anos de experiência em marketing digital. A Arrow Shot é a única agência do mercado 100% dedicada ao setor de limpeza, com mais de 100 empresas atendidas.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Como eu começo?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Chame no WhatsApp pedindo o diagnóstico gratuito da sua empresa.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Como escolher uma agência para limpeza?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Verifique se ela já atendeu empresas de limpeza antes. Uma agência especializada conhece o setor de verdade, não aprende com a sua verba.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>O que uma agência de tráfego pago faz por uma empresa de limpeza?</span>
+              <span class="faq-icon"></span>
+            </button>
+            <div class="faq-a"><p>Cria campanhas no Meta e no Google, monta os criativos, estrutura o funil até o WhatsApp, otimiza a página de conversão e entrega relatório todo mês.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+      <div class="container cta-final-inner reveal-up">
+        <svg class="cta-target" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="10" class="bull"/>
+        </svg>
+        <h2>Sua próxima captação de<br>clientes começa aqui.</h2>
+        <p>Diagnóstico gratuito e sem compromisso, direto no WhatsApp.</p>
+        <a href="#" class="btn btn-primary btn-large whatsapp-link" target="_blank" rel="noopener">
+          Quero meu diagnóstico gratuito
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/transferir.png" alt="Arrow Shot" class="footer-logo">
+        <p>Marketing digital 100% especializado em empresas de limpeza.</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/marketingparalimpeza/" target="_blank" rel="noopener" aria-label="Instagram da Arrow Shot">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@marketingparalimpeza" target="_blank" rel="noopener" aria-label="YouTube da Arrow Shot">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 5 12 5 12 5s-6 0-7.7.3a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9C6 19 12 19 12 19s6 0 7.7-.3a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 9.5l5 2.5-5 2.5v-5Z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="whatsapp-link" target="_blank" rel="noopener" aria-label="WhatsApp da Arrow Shot">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#diferencial">Diferencial</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="#" class="whatsapp-link" target="_blank" rel="noopener">(61) 99861-5779</a>
+        <span>Criciúma – SC</span>
+        <span>Seg a Sex, 8h às 18h</span>
+        <span>Atendimento remoto para todo o Brasil</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Arrow Shot Marketing. Marketing digital para empresas de limpeza.</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
