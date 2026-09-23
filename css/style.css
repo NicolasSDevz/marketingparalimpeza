@@ -244,7 +244,15 @@ p{ margin:0; }
 }
 .eyebrow-dot{ width:6px; height:6px; border-radius:50%; background:var(--blue-light); box-shadow:0 0 12px var(--blue-light); }
 
-.section{ padding:130px 0; position:relative; }
+.section{
+  padding:130px 0; position:relative;
+  /* skip layout/paint work for sections that are off-screen — the single
+     biggest lever on a long page like this; unsupported browsers just
+     ignore it, so it's a free win where it's available */
+  content-visibility:auto;
+  contain-intrinsic-size:auto 900px;
+}
+.cta-final, .footer{ content-visibility:auto; contain-intrinsic-size:auto 500px; }
 .section-head{ max-width:640px; margin-bottom:64px; }
 .section-head.center{ max-width:720px; margin-left:auto; margin-right:auto; text-align:center; }
 .section-head h2{ font-size:clamp(28px,4vw,44px); line-height:1.15; }
@@ -558,26 +566,11 @@ p{ margin:0; }
 .founder-inner{ display:grid; grid-template-columns:.92fr 1fr; gap:64px; align-items:center; }
 
 .founder-card{
-  display:block; position:relative; width:100%; max-width:420px; height:520px;
-  margin:0 auto; cursor:pointer; perspective:1600px;
-}
-.founder-card-inner{
-  position:relative; display:block; width:100%; height:100%; transform-style:preserve-3d;
-  transition:transform .9s cubic-bezier(.2,.8,.2,1);
-}
-.founder-card:hover .founder-card-inner,
-.founder-card.flipped .founder-card-inner{ transform:rotateY(180deg); }
-
-.founder-face{
-  position:absolute; inset:0; display:block; border-radius:var(--radius); overflow:hidden;
-  backface-visibility:hidden; -webkit-backface-visibility:hidden;
-  border:1px solid var(--glass-border);
+  display:flex; flex-direction:column; position:relative; width:100%; max-width:420px; height:480px;
+  margin:0 auto; border-radius:var(--radius); overflow:hidden; border:1px solid var(--glass-border);
   box-shadow:0 30px 60px -20px rgba(0,0,0,.65);
 }
-.founder-face-front{
-  display:flex; flex-direction:column; background:var(--panel-solid);
-}
-.founder-photo-wrap{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; }
+.founder-photo-wrap{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:var(--panel-solid); }
 .founder-photo{
   display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 15%;
 }
@@ -588,14 +581,6 @@ p{ margin:0; }
 .founder-corner{ position:absolute; width:20px; height:20px; border:2px solid rgba(255,255,255,.75); z-index:1; opacity:.85; }
 .founder-corner-tl{ top:16px; left:16px; border-right:none; border-bottom:none; }
 .founder-corner-tr{ top:16px; right:16px; border-left:none; border-bottom:none; }
-.founder-flip-hint{
-  position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:1;
-  display:flex; align-items:center; gap:7px; white-space:nowrap;
-  font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.9);
-  background:rgba(10,12,22,.55); border:1px solid rgba(255,255,255,.18); border-radius:999px;
-  padding:7px 12px;
-}
-.founder-flip-hint svg{ width:13px; height:13px; flex:none; }
 
 .founder-foot{
   flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -609,20 +594,10 @@ p{ margin:0; }
 .founder-wa-cta svg{ width:14px; height:14px; flex:none; }
 .founder-wa-cta:hover{ color:var(--cyan); }
 
-.founder-face-back{
-  transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:center; gap:16px;
-  padding:40px 34px; background:linear-gradient(150deg, rgba(61,99,255,.14), var(--panel-solid) 65%);
-}
-.founder-face-back .eyebrow{ margin-bottom:0; }
-.founder-bio{ display:block; font-size:15px; line-height:1.65; color:var(--ink-dim); }
-.founder-flip-hint-back{ position:static; align-self:flex-start; margin-top:auto; }
-
-@media (hover:none){
-  .founder-flip-hint{ opacity:1; }
-}
-@media (max-width:480px){ .founder-card{ height:460px; } }
+@media (max-width:480px){ .founder-card{ height:400px; } }
 
 .founder-role{ margin-top:16px; color:var(--ink-dim); font-size:16px; max-width:480px; }
+.founder-bio{ margin-top:16px; color:var(--ink-dim); font-size:15px; line-height:1.65; max-width:480px; }
 .founder-stats{ display:flex; gap:40px; margin-top:38px; flex-wrap:wrap; }
 .founder-stats strong{ font-family:var(--ff-head); font-size:30px; font-weight:800; display:block; }
 .founder-stats span{ font-size:12.5px; color:var(--ink-faint); }

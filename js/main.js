@@ -216,24 +216,6 @@
   });
 
   /* ---------------------------------------------------------
-     Founder card flip (tap to flip on touch, hover on desktop)
-  --------------------------------------------------------- */
-  var founderCard = document.getElementById("founder-card");
-  if (founderCard){
-    var toggleFounderCard = function(){
-      var flipped = founderCard.classList.toggle("flipped");
-      founderCard.setAttribute("aria-pressed", flipped ? "true" : "false");
-    };
-    founderCard.addEventListener("click", toggleFounderCard);
-    founderCard.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        toggleFounderCard();
-      }
-    });
-  }
-
-  /* ---------------------------------------------------------
      FAQ accordion
   --------------------------------------------------------- */
   document.querySelectorAll(".faq-item").forEach(function(item){
@@ -266,43 +248,55 @@
   });
 
   /* ---------------------------------------------------------
-     Scroll reveals
+     Scroll reveals — one shared IntersectionObserver instead of
+     a GSAP ScrollTrigger per element (46+ of them was real scroll
+     jank: every one of those recalculates on scroll/refresh)
   --------------------------------------------------------- */
-  var reveals = gsap.utils.toArray(".reveal-up");
-  reveals.forEach(function(el, i){
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 88%",
-      once: true,
-      onEnter: function(){
-        el.style.transitionDelay = (i % 4) * 70 + "ms";
-        el.classList.add("in-view");
-      }
+  var revealEls = document.querySelectorAll(".reveal-up");
+  if ("IntersectionObserver" in window){
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in-view");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+    revealEls.forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      revealObserver.observe(el);
     });
-  });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in-view"); });
+  }
 
   /* ---------------------------------------------------------
-     Animated counters
+     Animated counters — same idea, one shared observer
   --------------------------------------------------------- */
-  document.querySelectorAll("[data-count]").forEach(function(el){
+  var counterEls = document.querySelectorAll("[data-count]");
+  var runCounter = function(el){
     var target = parseFloat(el.getAttribute("data-count"));
     var suffix = el.getAttribute("data-suffix") || "";
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 90%",
-      once: true,
-      onEnter: function(){
-        var obj = { v: 0 };
-        gsap.to(obj, {
-          v: target,
-          duration: 1.6,
-          ease: "power2.out",
-          onUpdate: function(){ el.textContent = Math.round(obj.v) + suffix; },
-          onComplete: function(){ el.textContent = target + suffix; }
-        });
-      }
+    var obj = { v: 0 };
+    gsap.to(obj, {
+      v: target,
+      duration: 1.6,
+      ease: "power2.out",
+      onUpdate: function(){ el.textContent = Math.round(obj.v) + suffix; },
+      onComplete: function(){ el.textContent = target + suffix; }
     });
-  });
+  };
+  if ("IntersectionObserver" in window){
+    var counterObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        counterObserver.unobserve(entry.target);
+        runCounter(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+    counterEls.forEach(function(el){ counterObserver.observe(el); });
+  } else {
+    counterEls.forEach(runCounter);
+  }
 
   /* ---------------------------------------------------------
      PROCESS — pinned scroll: arrow travels the track,
