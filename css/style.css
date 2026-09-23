@@ -717,7 +717,8 @@ p{ margin:0; }
 .board-rot-4{ --rot:3.2deg; }
 .board-rot-5{ --rot:-2.4deg; }
 .board-rot-6{ --rot:1.8deg; }
-.board-rot-7{ --rot:-2.8deg; }
+.board-rot-7{ --rot:-2.2deg; }
+.board-rot-8{ --rot:2.6deg; }
 
 .board-add{
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
