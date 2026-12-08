@@ -10,7 +10,7 @@
   var WHATSAPP_NUMBER = "5561998615779";
   var WHATSAPP_MSG = "Olá, quero fazer o diagnóstico da minha empresa.";
   // Link da página de agendamento do Bruno (Google Agenda).
-  var AGENDA_URL = "";
+  var AGENDA_URL = "https://calendar.app.google/DNascXyV1B3ah8xb8";
 
   var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MSG);
   document.querySelectorAll(".whatsapp-link").forEach(function(el){ el.setAttribute("href", waHref); });
