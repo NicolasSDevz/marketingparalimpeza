@@ -9,19 +9,15 @@
   --------------------------------------------------------- */
   var WHATSAPP_NUMBER = "5561998615779";
   var WHATSAPP_MSG = "Olá, quero fazer o diagnóstico da minha empresa.";
-  // Link da página de agendamento (Google Agenda). Vazio = botões de agenda ficam escondidos.
+  // Link da página de agendamento do Bruno (Google Agenda).
   var AGENDA_URL = "";
 
   var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MSG);
   document.querySelectorAll(".whatsapp-link").forEach(function(el){ el.setAttribute("href", waHref); });
 
-  if (AGENDA_URL){
-    document.querySelectorAll(".agenda-link").forEach(function(el){
-      el.setAttribute("href", AGENDA_URL);
-      el.hidden = false;
-    });
-    document.querySelectorAll(".agenda-fallback").forEach(function(el){ el.hidden = true; });
-  }
+  // Sem link de agenda, o botão de agendar abre o WhatsApp já pedindo a reunião.
+  var agendaHref = AGENDA_URL || ("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Olá, quero agendar uma reunião de diagnóstico com o Bruno."));
+  document.querySelectorAll(".agenda-link").forEach(function(el){ el.setAttribute("href", agendaHref); });
 
   /* ---------------------------------------------------------
      Header + barra de progresso (1 leitura por quadro)
@@ -141,6 +137,50 @@
   } else {
     revealEls.forEach(function(el){ el.classList.add("in-view"); });
     counterEls.forEach(runCounter);
+  }
+
+
+  /* ---------------------------------------------------------
+     FUNIL — seção presa na tela; a rolagem avança os passos
+  --------------------------------------------------------- */
+  var processSection = document.querySelector(".process");
+  var bandEls = document.querySelectorAll(".funnel-band");
+  var labelEls = document.querySelectorAll(".funnel-label");
+  var panelEls = document.querySelectorAll(".process-panel");
+  var leadEl = document.getElementById("funnel-lead");
+  var STEPS = panelEls.length;
+  var currentStep = -1;
+
+  function setStep(i){
+    if (i === currentStep) return;
+    currentStep = i;
+    bandEls.forEach(function(el, idx){
+      el.classList.toggle("active", idx === i);
+      el.classList.toggle("passed", idx < i);
+    });
+    labelEls.forEach(function(el, idx){ el.classList.toggle("active", idx <= i); });
+    panelEls.forEach(function(el, idx){ el.classList.toggle("active", idx === i); });
+    if (leadEl) leadEl.classList.toggle("done", i >= bandEls.length);
+  }
+
+  if (processSection && panelEls.length){
+    var procTicking = false;
+    var updateProcess = function(){
+      procTicking = false;
+      var r = processSection.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var total = r.height - vh;
+      // presa na tela (desktop) usa o trecho preso; sem prender (tablet) usa a passagem pela tela
+      var p = total > vh ? -r.top / total : (vh * .7 - r.top) / r.height;
+      p = Math.min(1, Math.max(0, p));
+      setStep(Math.min(STEPS - 1, Math.floor(p * STEPS)));
+      if (leadEl) leadEl.setAttribute("cy", String(2 + Math.min(1, p * STEPS / bandEls.length) * 318));
+    };
+    window.addEventListener("scroll", function(){
+      if (!procTicking){ procTicking = true; requestAnimationFrame(updateProcess); }
+    }, { passive:true });
+    window.addEventListener("resize", updateProcess);
+    updateProcess();
   }
 
   /* ---------------------------------------------------------
