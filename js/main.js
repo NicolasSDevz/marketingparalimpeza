@@ -216,4 +216,52 @@
     });
   });
 
+
+  /* ---------------------------------------------------------
+     Prints — abrem ampliados na própria página
+  --------------------------------------------------------- */
+  var lightbox = document.getElementById("lightbox");
+  var proofs = Array.prototype.slice.call(document.querySelectorAll(".proof-img"));
+  if (lightbox && proofs.length && typeof lightbox.showModal === "function"){
+    var lbImg = document.getElementById("lightbox-img");
+    var lbCap = document.getElementById("lightbox-cap");
+    var lbIndex = 0;
+    var showProof = function(i){
+      lbIndex = (i + proofs.length) % proofs.length;
+      var a = proofs[lbIndex];
+      var img = a.querySelector("img");
+      var cap = a.parentNode.querySelector("figcaption");
+      lbImg.src = a.getAttribute("href");
+      lbImg.alt = img ? img.alt : "";
+      lbCap.innerHTML = cap ? cap.innerHTML : "";
+    };
+    proofs.forEach(function(a, i){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        showProof(i);
+        lightbox.showModal();
+        document.documentElement.classList.add("lb-open");
+      });
+    });
+    lightbox.querySelector(".lightbox-close").addEventListener("click", function(){ lightbox.close(); });
+    lightbox.querySelector(".lightbox-prev").addEventListener("click", function(){ showProof(lbIndex - 1); });
+    lightbox.querySelector(".lightbox-next").addEventListener("click", function(){ showProof(lbIndex + 1); });
+    // clicar fora do print fecha
+    lightbox.addEventListener("click", function(e){ if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener("close", function(){ document.documentElement.classList.remove("lb-open"); });
+    lightbox.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft") showProof(lbIndex - 1);
+      if (e.key === "ArrowRight") showProof(lbIndex + 1);
+    });
+    // deslizar no celular
+    var touchX = null;
+    lightbox.addEventListener("touchstart", function(e){ touchX = e.touches[0].clientX; }, { passive:true });
+    lightbox.addEventListener("touchend", function(e){
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showProof(lbIndex + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+  }
+
 })();
